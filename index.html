@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ran Shuhan Resume</title>
+  <style>
+    :root {
+      --pink-bg: #f8dce7;
+      --pink-soft: #fff4f8;
+      --rose: #b64c73;
+      --rose-deep: #7b2847;
+      --ink: #2c2530;
+      --muted: #75616d;
+      --line: rgba(123, 40, 71, 0.18);
+      --sage: #5f7f76;
+      --paper: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.72), transparent 26rem),
+        linear-gradient(135deg, #f9d7e5 0%, var(--pink-bg) 48%, #f2c1d5 100%);
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 38px 0 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
+      gap: 34px;
+      align-items: stretch;
+      min-height: 610px;
+    }
+
+    .intro,
+    .portrait,
+    .section {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 22px 70px rgba(123, 40, 71, 0.13);
+      backdrop-filter: blur(18px);
+    }
+
+    .intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(30px, 5vw, 58px);
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--rose);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--rose-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.4rem, 7vw, 6.8rem);
+      line-height: 0.98;
+      font-weight: 700;
+    }
+
+    .role {
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.06rem, 2vw, 1.32rem);
+      line-height: 1.55;
+      max-width: 660px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-item {
+      min-width: 0;
+    }
+
+    .label {
+      display: block;
+      color: var(--rose);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .value {
+      display: block;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.48;
+    }
+
+    .portrait {
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      min-height: 610px;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(1.02) contrast(1.02);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 28px;
+    }
+
+    .nav a {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--rose-deep);
+      background: rgba(255, 255, 255, 0.62);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 22px;
+      padding: clamp(24px, 4vw, 40px);
+    }
+
+    .section-title {
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--rose-deep);
+      font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+      line-height: 1.22;
+    }
+
+    .item {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.1rem;
+      line-height: 1.42;
+    }
+
+    .meta {
+      margin: 5px 0 10px;
+      color: var(--sage);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.46;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    li {
+      margin: 7px 0;
+      padding-left: 0.15rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      margin: 0;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--rose-deep);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .portrait img {
+        min-height: 480px;
+        max-height: 680px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 22px, 1120px);
+        padding-top: 20px;
+      }
+
+      .intro,
+      .section {
+        padding: 22px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 3.05rem;
+      }
+
+      .portrait img {
+        min-height: 410px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="top">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Personal Resume</p>
+          <h1>Ran Shuhan</h1>
+          <p class="role">Big Data Management and Application undergraduate focused on data analysis, user operations, platform operations, and AIGC product scenarios.</p>
+        </div>
+
+        <div class="contact-grid" aria-label="Personal information">
+          <div class="contact-item">
+            <span class="label">Email</span>
+            <span class="value">m18848507765@163.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">City</span>
+            <span class="value">Tongren, Guizhou, China</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <img src="photo.jpg" alt="Ran Shuhan lifestyle portrait">
+      </figure>
+    </section>
+
+    <nav class="nav" aria-label="Resume sections">
+      <a href="#education">Education</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#activities">Activities</a>
+      <a href="#skills">Skills</a>
+    </nav>
+
+    <section class="section" id="education">
+      <div class="section-title">
+        <h2>Education</h2>
+      </div>
+      <div class="item">
+        <h3>Communication University of China</h3>
+        <p class="meta">Management and Application of Big Data | Sep 2022 - Jul 2026</p>
+        <ul>
+          <li>Bachelor of Management, expected July 2026.</li>
+          <li>GPA: 91/100; Rank: 7/21.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="section-title">
+        <h2>Research Experience</h2>
+      </div>
+      <div class="item">
+        <h3>Trustworthy Recommendation Systems and Intelligent Information Services</h3>
+        <p class="meta">A Multimodal Consistency-Based Social Media Ad Recognition Algorithm | CNAIS 2024 Submission</p>
+        <ul>
+          <li>Reviewed cutting-edge studies on ad recognition, multimodal learning, and deep neural networks.</li>
+          <li>Introduced text-image relevance and sentiment consistency to improve multimodal feature fusion.</li>
+          <li>Leveraged Hugging Face pre-trained models and conducted multimodal data processing experiments on Colab.</li>
+          <li>Contributed to the introduction, literature review, data preprocessing, and experimental design optimization.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-title">
+        <h2>Internship Experience</h2>
+      </div>
+      <div class="item">
+        <h3>Shenzhen Yueran Innovation Technology Co., Ltd. (Haivivi)</h3>
+        <p class="meta">Private-Domain User Operations Intern, Data Analysis Track | Sep 15, 2025 - Dec 26, 2025</p>
+        <ul>
+          <li>Managed WeCom private-domain communities, including user segmentation, content pushes, campaign execution, and data tracking; published nearly 240 operation copies, planned 15 campaigns, and coordinated 67 promotional videos.</li>
+          <li>Built a four-level user segmentation model based on acquisition channels, interaction frequency, and purchase preferences; maintained user profiles and tags, contributing to approximately 5,000 new WeCom customers.</li>
+          <li>Processed user inquiries, after-sales issues, and product feedback; used Excel and Tableau to build dashboards tracking GMV, refund rate, return ROI, and issue categories.</li>
+          <li>Operated Wangdiantong ERP, internal portal, Douyin Shop, and Qianniu systems for order, inventory, device-log, and sales-data management.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Beijing Online Recruitment Information Technology Co., Ltd.</h3>
+        <p class="meta">Overseas PhD Recruitment Intern | Mar 19, 2025 - Jun 20, 2025</p>
+        <ul>
+          <li>Monitored overseas PhD recruitment market trends by consolidating B2B demand data from universities, enterprises, and competitor opportunities.</li>
+          <li>Used Tableau to integrate data and create visual dashboards, including categorized pie charts and heat maps.</li>
+          <li>Mapped PhD talent resources through industry associations, forums, and seminars; maintained a tagged overseas talent repository for more precise matching.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>China Economic Information Service, Xinhua News Agency</h3>
+        <p class="meta">Platform Operations Intern, Data Management & System Integration | Jun 17, 2024 - Aug 15, 2024</p>
+        <ul>
+          <li>Supported the Efficient Handling of Government Services project across 32 regions, covering data consolidation, requirement analysis, and proofreading.</li>
+          <li>Standardized system integration requests through merging, deduplication, and cross-reference checks for a preliminary retirement-services integration report.</li>
+          <li>Used Tableau and Excel for data cleaning, visualization, and government system reporting.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Shanghai Nokia Bell Co., Ltd.</h3>
+        <p class="meta">Assistant Data Analysis Engineer | Jan 2, 2024 - Feb 29, 2024</p>
+        <ul>
+          <li>Cleaned raw data, verified quality, modeled user profiles, and analyzed online behavior to support precision marketing.</li>
+          <li>Designed machine-learning prediction modules covering preprocessing, feature extraction, model tuning, and algorithm selection such as KNN, SVM, GBDT, and XGBoost.</li>
+          <li>Used SQL, SPSS, Python, internal BI tools, and Sensors Data for data monitoring and analysis.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Beijing Sankuai Online Technology Co., Ltd.</h3>
+        <p class="meta">Data Analysis Intern | Jul 17, 2023 - Aug 17, 2023</p>
+        <ul>
+          <li>Explored user behavior and supply-side data with SQL to extract insights for data-driven decisions.</li>
+          <li>Conducted exploratory data analysis to identify trends, patterns, and anomalies; produced reports supporting operational optimization and market insights.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="activities">
+      <div class="section-title">
+        <h2>Activities</h2>
+      </div>
+      <ul>
+        <li>Graduation Ceremony Design Representative: designed and storyboarded the opening video and coordinated filming.</li>
+        <li>Sports Delegate for the college sports meeting: strengthened presentation and event-design awareness.</li>
+        <li>Class Psychological Committee Member: organized activities and lectures on mental health.</li>
+        <li>Officer and Minister, Publicity Department, School of Economics and Management: developed writing, editing, planning, and coordination skills.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-title">
+        <h2>Languages & Skills</h2>
+      </div>
+      <ul class="skills">
+        <li>Chinese Native</li>
+        <li>English IELTS 6.5</li>
+        <li>Python</li>
+        <li>SQL</li>
+        <li>MySQL</li>
+        <li>Tableau</li>
+        <li>Power BI</li>
+        <li>SPSS</li>
+        <li>Stata</li>
+        <li>Excel</li>
+        <li>UCINET</li>
+        <li>Gephi</li>
+        <li>User Profiling</li>
+        <li>Data Visualization</li>
+      </ul>
+    </section>
+
+    <p class="footer">Ran Shuhan | Personal Resume Website</p>
+  </main>
+</body>
+</html>
